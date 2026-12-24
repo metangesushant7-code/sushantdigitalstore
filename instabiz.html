@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InstaBiz Manager Pro | Google Sheet for small businesses</title>
+<meta name="description" content="One Google Sheet to manage orders, payments, stock, customers and profit for your Instagram or small business.">
+<meta property="og:title" content="InstaBiz Manager Pro">
+<meta property="og:description" content="Orders, payments, stock and profit in one Google Sheet.">
+<meta property="og:image" content="https://sushantdigitalstore.store/previews/instabiz/dash1.webp">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1a66d2;--ink:#1f2937;--soft:#5b6675;--bg:#fbf4e6;--alt:#f5ebd6;--line:#e8dcc2;--card:#fffdf8}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:radial-gradient(rgba(150,116,55,.16) 1.3px,transparent 1.5px) 0 0/22px 22px,var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.logo,.price,.stats b{font-family:'DM Serif Display',Georgia,serif;font-weight:400!important;letter-spacing:0!important}
+h4,.btn,.eyebrow,summary,.step b{font-family:'DM Sans',sans-serif}
+h1,h2,h3{line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.zoom img{width:100%}
+dialog{border:0;padding:0;margin:auto;max-width:96vw;max-height:92vh;border-radius:12px;overflow:auto}
+dialog::backdrop{background:rgba(10,13,35,.85)}
+dialog img{width:min(1500px,96vw);height:auto;cursor:zoom-out}
+dialog.invp img{width:min(877px,96vw)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.bar{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font-weight:700;text-decoration:none;font-size:16px}
+.logo span{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;text-decoration:none;font-weight:600;border-radius:12px;padding:16px 32px;font-size:17px;box-shadow:0 6px 16px rgba(26,102,210,.22);transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn.sm{padding:9px 18px;font-size:14px;box-shadow:none}
+.hero{background:
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='260'><path d='M150 0L300 260H0z' fill='%231a66d2' fill-opacity='.13'/></svg>") left -90px top 60px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><path d='M240 10V230L20 120z' fill='%23d69e3c' fill-opacity='.24'/></svg>") right -70px top 190px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='135'><path d='M75 15L138 122H12z' fill='none' stroke='%231a66d2' stroke-opacity='.2' stroke-width='16'/></svg>") left 85% top 30px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='100'><path d='M10 10H100L55 88z' fill='none' stroke='%23d69e3c' stroke-opacity='.45' stroke-width='14'/></svg>") left 9% top 440px no-repeat,
+ radial-gradient(rgba(150,116,55,.22) 1.4px,transparent 1.6px) 0 0/22px 22px,
+ var(--alt);text-align:center;padding:72px 0 200px}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);color:var(--soft);border-radius:999px;padding:6px 16px;font-size:13px;font-weight:500;letter-spacing:.04em;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,5.6vw,62px);font-weight:800;max-width:860px;margin:0 auto}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:620px;margin:22px auto 32px}
+.cta{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap}
+.price{font-weight:800;font-size:36px;line-height:1}
+.cta small{display:block;font-family:'DM Sans';font-weight:400;font-size:13px;opacity:.75;margin-top:6px}
+.frame{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,24,60,.35);border:1px solid var(--line)}
+.dots{display:flex;gap:6px;padding:10px 14px;background:#f3ead6;border-bottom:1px solid var(--line)}
+.dots i{width:10px;height:10px;border-radius:50%;background:#d5c6a4}
+.shot{margin-top:-150px;position:relative}
+.cap{text-align:center;color:var(--soft);font-size:13.5px;margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{text-align:center;padding:26px 8px}
+.stats b{display:block;font-family:'DM Sans';font-size:34px;color:var(--ink);line-height:1.1}
+.stats span{font-size:14px;color:var(--soft)}
+section{padding:88px 0}
+.head{text-align:center;max-width:660px;margin:0 auto 56px}
+.eyebrow{display:block;color:var(--blue);font-weight:600;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+h2{font-size:clamp(28px,3.8vw,42px);font-weight:700;margin-bottom:14px}
+.head p{color:var(--soft);font-size:18px}
+.row{display:grid;grid-template-columns:5fr 7fr;gap:56px;align-items:center;margin-bottom:88px}
+.row>*{min-width:0}
+.row.flip{grid-template-columns:7fr 5fr}
+.row.flip .txt{order:2}
+.row:last-child{margin-bottom:0}
+.row.tall .frame{max-width:520px;justify-self:center;width:100%}
+.row h3{font-size:clamp(23px,2.6vw,30px);font-weight:700;margin-bottom:12px}
+.row p{color:var(--soft);margin-bottom:18px}
+.ticks{list-style:none}
+.ticks li{position:relative;padding-left:30px;margin-bottom:8px;font-weight:500}
+.ticks li::before{content:'✓';position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;background:#e7f0fc;color:var(--blue);font-size:12px;font-weight:700;display:grid;place-items:center}
+.white{background:
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><path d='M240 0V220L30 100z' fill='%231a66d2' fill-opacity='.09'/></svg>") right -60px top 20px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='260'><path d='M150 0L300 260H0z' fill='%23d69e3c' fill-opacity='.18'/></svg>") left -110px bottom -40px no-repeat,
+ var(--alt)}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.group{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--card)}
+.group:last-child{grid-column:1/-1}
+.group h4{font-size:16px;display:flex;justify-content:space-between;margin-bottom:14px}
+.group h4 b{color:var(--blue)}
+.group div{display:flex;flex-wrap:wrap;gap:8px}
+.group span{background:var(--alt);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13.5px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px}
+.step b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;font-family:'DM Sans';margin-bottom:16px}
+.step h3{font-size:19px;margin-bottom:8px}
+.step p{color:var(--soft);font-size:15px}
+.buy{background:
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='260'><path d='M150 0L300 260H0z' fill='%231a66d2' fill-opacity='.12'/></svg>") left 2% top 60px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><path d='M120 10L235 230H5z' fill='%23d69e3c' fill-opacity='.22'/></svg>") right -30px bottom -20px no-repeat,
+ var(--alt)}
+.box{max-width:520px;margin:0 auto;background:var(--card);border-radius:20px;padding:40px 32px;text-align:center;border:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(20,30,60,.3)}
+.box h2{font-size:28px}
+.box ul{text-align:left;max-width:340px;margin:22px auto 26px}
+.box .price{font-size:52px;color:var(--ink);margin-bottom:20px}
+.box .btn{width:100%}
+.box small{display:block;color:var(--soft);margin-top:14px;font-size:13.5px}
+.faq{max-width:760px;margin:0 auto}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';color:var(--blue);font-size:22px;line-height:1.1}
+details[open] summary::after{content:'–'}
+details p{color:var(--soft);margin-top:10px}
+footer{background:var(--alt);color:var(--soft);border-top:1px solid var(--line);padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+footer a{color:var(--ink);text-decoration:none;margin-right:16px}
+.mbuy{display:none}
+.logo{font-size:20px}
+.btn{border-radius:999px;font-weight:700}
+.hero h1 em{background:linear-gradient(transparent 68%,rgba(214,158,60,.38) 68%,rgba(214,158,60,.38) 92%,transparent 92%);padding:0 6px}
+.eyebrow::before,.eyebrow::after{content:'';display:inline-block;width:26px;height:1px;background:#d69e3c;vertical-align:middle;margin:0 10px}
+.txt .eyebrow::before{display:none}.txt .eyebrow::after{margin-right:0}
+.frame{border-radius:22px;padding:8px}.frame .dots{background:transparent;border:0;padding:4px 8px 10px}.frame .zoom{border-radius:12px;overflow:hidden}
+.group,.step,.box,details{border-radius:22px}
+section:nth-of-type(1){background:
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='190'><path d='M110 0L220 190H0z' fill='%231a66d2' fill-opacity='.11'/></svg>") left -70px top 60px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='220'><path d='M190 0V220L0 110z' fill='%23d69e3c' fill-opacity='.2'/></svg>") right -60px top 17% no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='135'><path d='M75 15L138 122H12z' fill='none' stroke='%23d69e3c' stroke-opacity='.4' stroke-width='16'/></svg>") left 2% top 34% no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='135'><path d='M75 15L138 122H12z' fill='none' stroke='%231a66d2' stroke-opacity='.18' stroke-width='16'/></svg>") right 3% top 49% no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='220'><path d='M0 0L190 110L0 220z' fill='%231a66d2' fill-opacity='.1'/></svg>") left -60px top 65% no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='190'><path d='M110 0L220 190H0z' fill='%23d69e3c' fill-opacity='.2'/></svg>") right -70px top 81% no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='110' height='100'><path d='M10 10H100L55 88z' fill='none' stroke='%23d69e3c' stroke-opacity='.42' stroke-width='14'/></svg>") left 3% top 97% no-repeat}
+section:nth-of-type(3){background:
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='220'><path d='M0 0L190 110L0 220z' fill='%23d69e3c' fill-opacity='.2'/></svg>") left -60px top 30px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='135'><path d='M75 15L138 122H12z' fill='none' stroke='%231a66d2' stroke-opacity='.2' stroke-width='16'/></svg>") right 4% bottom 20px no-repeat}
+section:nth-of-type(5){background:
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='190'><path d='M110 0L220 190H0z' fill='%23d69e3c' fill-opacity='.2'/></svg>") left -70px bottom 10px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='135'><path d='M75 15L138 122H12z' fill='none' stroke='%231a66d2' stroke-opacity='.2' stroke-width='16'/></svg>") right 5% top 40px no-repeat,
+ url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='190' height='220'><path d='M190 0V220L0 110z' fill='%231a66d2' fill-opacity='.1'/></svg>") right -70px bottom 40px no-repeat}
+@media(max-width:860px){
+ dialog img{width:1100px;max-width:none}dialog.invp img{width:877px}
+ .hero{padding:48px 0 130px}.shot{margin-top:-96px}
+ .stats{grid-template-columns:1fr 1fr}
+ section{padding:60px 0}
+ .row,.row.flip{grid-template-columns:1fr;gap:26px;margin-bottom:60px}.row.flip .txt{order:0}
+ .groups,.steps{grid-template-columns:1fr}
+ .bar .btn{display:none}
+ body{padding-bottom:76px}
+ .mbuy{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:11px 18px;justify-content:space-between;align-items:center}
+ .mbuy .price{font-size:24px}.mbuy .btn{padding:12px 30px}
+}
+</style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1645601724273004');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1645601724273004&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <a class="logo" href="/">Sushant <span>Digital Products</span></a>
+ <a class="btn sm" href="#buy">Get the sheet · <span class="p"></span></a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+ <span class="pill">InstaBiz Manager Pro · Google Sheets</span>
+ <h1>Still calculating orders and profit <em>by hand?</em></h1>
+ <p>One organised Google Sheet for your Instagram or small business. Enter your orders, payments and expenses, and the totals work themselves out.</p>
+ <div class="cta"><a class="btn" href="#buy">Buy now</a><div><div class="price p"></div><small>One-time payment</small></div></div>
+</div></div>
+
+<div class="wrap">
+ <div class="shot"><div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/dash1.webp" aria-label="Enlarge: Business dashboard with sample data"><img src="/previews/instabiz/dash1.webp" alt="Business dashboard with sample data" width="2600" height="1702"></button></div></div>
+ <p class="cap">The real dashboard, filled with sample data from an example jewellery shop. Tap any picture to enlarge it.</p>
+ <div class="stats"><div><b>32</b><span>connected tabs</span></div><div><b>36</b><span>live dashboard figures</span></div><div><b>1</b><span>file for the whole business</span></div><div><b>₹0</b><span>monthly fee for the sheet</span></div></div>
+</div>
+
+<section><div class="wrap">
+ <div class="head"><span class="eyebrow">What it does</span><h2>Less calculating, more selling</h2><p>Record something once and see it where you need it.</p></div>
+ <div class="row">
+  <div class="txt"><span class="eyebrow">Orders &amp; payments</span><h3>Know who has paid, and who hasn't</h3><p>Record each order once. See its status, what has been collected and what is still due.</p><ul class="ticks"><li>Advance, part and full payments</li><li>Pending and overdue amounts</li><li>Returns and refunds tracked</li></ul></div>
+  <div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/orders-full.webp" aria-label="Enlarge: Order management tab"><img src="/previews/instabiz/orders.webp" alt="Order management tab" width="1413" height="887" loading="lazy"></button></div>
+</div><div class="row flip">
+  <div class="txt"><span class="eyebrow">Stock</span><h3>Never promise what you don't have</h3><p>Sales and purchases update your stock, so you can see what is running low before it runs out.</p><ul class="ticks"><li>Live available quantity</li><li>Low and out-of-stock flags</li><li>Suppliers and purchases</li></ul></div>
+  <div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/inv-full.webp" aria-label="Enlarge: Inventory tab"><img src="/previews/instabiz/inv.webp" alt="Inventory tab" width="2011" height="1040" loading="lazy"></button></div>
+</div><div class="row">
+  <div class="txt"><span class="eyebrow">Profit</span><h3>See what you really earn</h3><p>Sales, product costs and expenses come together month by month, with a chart.</p><ul class="ticks"><li>Gross and net profit</li><li>Expenses by category</li><li>Cash in and cash out</li></ul></div>
+  <div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/pl-full.webp" aria-label="Enlarge: Profit and loss tab"><img src="/previews/instabiz/pl.webp" alt="Profit and loss tab" width="2468" height="1805" loading="lazy"></button></div>
+</div><div class="row flip tall">
+  <div class="txt"><span class="eyebrow">Invoices</span><h3>A clean invoice in a moment</h3><p>Choose the invoice number and a tidy A4 invoice is ready to print or save as PDF.</p><ul class="ticks"><li>Your business name and details</li><li>Items, discount, tax and balance due</li><li>Quotations too</li></ul></div>
+  <div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/invp.webp" aria-label="Enlarge: Printable invoice"><img src="/previews/instabiz/invp.webp" alt="Printable invoice" width="1389" height="1675" loading="lazy"></button></div>
+</div><div class="row">
+  <div class="txt"><span class="eyebrow">Customers &amp; leads</span><h3>Stop losing people in your DMs</h3><p>Keep every enquiry and buyer in one place, with the next follow-up date.</p><ul class="ticks"><li>Repeat and VIP customers</li><li>Lead status and priority</li><li>Follow-ups due today</li></ul></div>
+  <div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/leads-full.webp" aria-label="Enlarge: Leads and enquiries tab"><img src="/previews/instabiz/leads.webp" alt="Leads and enquiries tab" width="1530" height="948" loading="lazy"></button></div>
+</div><div class="row flip">
+  <div class="txt"><span class="eyebrow">Instagram planning</span><h3>Plan posts that bring orders</h3><p>Write down topics, hooks and captions, then note which posts led to sales.</p><ul class="ticks"><li>Content calendar</li><li>Idea and caption bank</li><li>Campaign and ad spend log</li></ul></div>
+  <div class="frame"><div class="dots"><i></i><i></i><i></i></div><button class="zoom" data-full="/previews/instabiz/cal-full.webp" aria-label="Enlarge: Instagram content calendar tab"><img src="/previews/instabiz/cal.webp" alt="Instagram content calendar tab" width="1556" height="964" loading="lazy"></button></div>
+</div>
+</div></section>
+
+<section class="white"><div class="wrap">
+ <div class="head"><span class="eyebrow">Everything inside</span><h2>32 tabs, neatly organised</h2><p>Use what you need today. The rest is ready when you grow.</p></div>
+ <div class="groups"><div class="group"><h4>Daily work <b>9</b></h4><div><span>Home</span><span>Dashboard</span><span>Quick Order</span><span>Orders</span><span>Order Items</span><span>Payments</span><span>Shipping</span><span>Returns</span><span>Tasks</span></div></div><div class="group"><h4>Customers &amp; money <b>7</b></h4><div><span>Customers</span><span>Leads</span><span>Invoices</span><span>Invoice Print</span><span>Expenses</span><span>Profit &amp; Loss</span><span>Cash Flow</span></div></div><div class="group"><h4>Products &amp; stock <b>5</b></h4><div><span>Products</span><span>Inventory</span><span>Stock Register</span><span>Suppliers</span><span>Purchases</span></div></div><div class="group"><h4>Instagram &amp; reports <b>9</b></h4><div><span>Content Calendar</span><span>Idea Bank</span><span>IG Analytics</span><span>Campaigns</span><span>Sales Report</span><span>Inventory Report</span><span>Customer Report</span><span>Financial Report</span><span>Business Report</span></div></div><div class="group"><h4>Setup <b>2</b></h4><div><span>Settings</span><span>Data Check</span></div></div></div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="head"><span class="eyebrow">How it works</span><h2>Three simple steps</h2></div>
+ <div class="steps">
+  <div class="step"><b>1</b><h3>Buy securely</h3><p>Pay through Dodo Payments and check your email.</p></div>
+  <div class="step"><b>2</b><h3>Make your copy</h3><p>Open the link and tap “Make a copy”. It is saved in your own Google Drive.</p></div>
+  <div class="step"><b>3</b><h3>Add your business</h3><p>Fill in your business name and products, then start recording orders.</p></div>
+ </div>
+</div></section>
+
+<section class="buy" id="buy"><div class="wrap"><div class="box">
+ <span class="eyebrow">Get it today</span><h2>InstaBiz Manager Pro</h2>
+ <ul class="ticks"><li>Your own editable copy of the sheet</li><li>All 32 tabs, dashboard and reports</li><li>Printable invoice</li><li>One-time payment, no subscription</li></ul>
+ <div class="price p"></div>
+ <a class="btn pay" href="#buy">Buy now</a>
+ <small>🔒 Secure checkout by Dodo Payments · Digital product, nothing is shipped</small>
+</div></div></section>
+
+<section><div class="wrap">
+ <div class="head"><span class="eyebrow">Questions</span><h2>Good to know before you buy</h2></div>
+ <div class="faq"><details><summary>Do I need to know Excel formulas?</summary><p>No. The formulas are already inside. You type your orders, payments and expenses.</p></details><details><summary>What do I need to use it?</summary><p>A free Google account and Google Sheets. A laptop or computer is the most comfortable way to work with it.</p></details><details><summary>How will I receive it?</summary><p>After payment you get an email with your download. It has the link to make your own copy of the sheet.</p></details><details><summary>Does it connect to Instagram, WhatsApp or UPI automatically?</summary><p>No. It does not read your messages or payments. You enter them, and the sheet does the calculations.</p></details><details><summary>Does the one-click Quick Order button work?</summary><p>Not in this version. It needs a script that is not set up in your copy. Add orders in the Orders and Order Items tabs, and payments in the Payments tab.</p></details><details><summary>Is GST split into CGST, SGST and IGST?</summary><p>No. It works with one tax rate per line. Please check tax filing needs with your accountant.</p></details><details><summary>I did not get the email. What now?</summary><p>Check your spam folder first, then write to metangesushant7@gmail.com with your payment ID.</p></details></div>
+</div></section>
+
+<footer><div class="wrap">
+ <div>© 2026 Sushant Digital Products · <a href="mailto:metangesushant7@gmail.com">metangesushant7@gmail.com</a></div>
+ <div><a href="/">Store</a><a href="/#privacy">Privacy</a><a href="/#terms">Terms</a><a href="/#refund">Refunds</a></div>
+</div></footer>
+<dialog id="lb"><img alt=""></dialog>
+<div class="mbuy"><div class="price p"></div><a class="btn" href="#buy">Buy now</a></div>
+
+<script>
+/* ===== EDIT THESE TWO LINES ===== */
+const PRICE = "₹499";
+const PAY_LINK = "https://checkout.dodopayments.com/buy/pdt_0NuliRiFYmNnkEOb4XWJe?quantity=1&redirect_url=https%3A%2F%2Fsushantdigitalstore.store%2Fthank-you-instabiz.html";
+/* ================================ */
+const lb = document.getElementById('lb'), big = lb.querySelector('img');
+document.querySelectorAll('.zoom').forEach(b => b.addEventListener('click', () => {
+  big.src = b.dataset.full; big.alt = b.querySelector('img').alt;
+  lb.classList.toggle('invp', big.src.includes('invp')); lb.showModal(); lb.scrollTo(0, 0);
+}));
+lb.addEventListener('click', () => lb.close());
+document.querySelectorAll('.p').forEach(el => el.textContent = PRICE);
+if (PAY_LINK) document.querySelectorAll('.pay').forEach(a => {
+  a.href = PAY_LINK;
+  a.addEventListener('click', () => window.fbq && fbq('track', 'InitiateCheckout'));
+});
+</script>
+</body>
+</html>

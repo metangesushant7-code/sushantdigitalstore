@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thank You! Check Your Email | Sushant Digital Products</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;600;700&display=swap">
+<style>
+/* Layout: single centred card on the store's soft green ground */
+:root{
+  --bg:#EEF5EC; --card:#FFFFFF; --ink:#111511; --ink-2:#465248; --line:#D3E1D0;
+  --mint:#CFE5CB; --green:#1F4D36; --green-2:#163A28; --note:#FFF7E3; --note-line:#EBD7A3; --note-ink:#5A4513;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Figtree","Segoe UI",system-ui,-apple-system,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.6;-webkit-font-smoothing:antialiased;padding-inline:16px}
+.page{min-height:100vh;display:grid;place-items:center;padding-block:40px}
+.card{width:100%;max-width:560px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:44px 32px;display:grid;gap:18px;justify-items:center;text-align:center}
+.tick{width:72px;height:72px;border-radius:999px;background:var(--mint);color:var(--green);display:grid;place-items:center}
+.tick svg{width:36px;height:36px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,5vw,2.4rem);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+.muted{color:var(--ink-2)}
+.product{display:flex;gap:14px;align-items:center;text-align:left;background:var(--bg);border-radius:14px;padding:14px 16px;width:100%}
+.product b{display:block;font-family:var(--display)}
+.product span{font-size:.88rem;color:var(--ink-2)}
+.pdf{flex:none;width:44px;height:54px;border-radius:6px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:.7rem;font-weight:800;letter-spacing:.06em}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;padding:14px 24px;border-radius:999px;font:700 1rem/1 var(--body);letter-spacing:.05em;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn svg{width:20px;height:20px}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-2)}
+.btn-ghost{border-color:var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.note{background:var(--note);border:1px solid var(--note-line);color:var(--note-ink);border-radius:12px;padding:14px 16px;font-size:.9rem;text-align:left;width:100%}
+.tips{list-style:none;margin:0;padding:0;display:grid;gap:6px;text-align:left;width:100%;font-size:.92rem;color:var(--ink-2)}
+.tips li::before{content:"✓";color:var(--green);font-weight:800;margin-right:8px}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.product .pdf{color:#fff;font-size:.7rem}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;text-align:left;width:100%;counter-reset:s}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
+.steps li::before{counter-increment:s;content:counter(s);flex:none;width:28px;height:28px;border-radius:999px;background:var(--mint);color:var(--green);font-weight:800;display:grid;place-items:center;font-size:.85rem}
+.mail{display:flex;gap:12px;align-items:center;background:var(--green);color:#fff;border-radius:14px;padding:16px 18px;text-align:left;width:100%}
+.mail svg{flex:none;width:30px;height:30px}
+.mail b{display:block;font-family:var(--display);font-size:1.05rem}
+.mail span{font-size:.88rem;opacity:.9}
+</style>
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<script>
+var q = new URLSearchParams(location.search), paid = q.get("status") === "succeeded", pid = q.get("payment_id");
+if (q.has("email")) { q.delete("email"); history.replaceState(null, "", location.pathname + "?" + q); }
+</script>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1645601724273004');
+fbq('track', 'PageView');
+if (paid && pid) fbq('track', 'Purchase', {value: 499, currency: 'INR'}, {eventID: pid});
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1645601724273004&ev=PageView&noscript=1"/></noscript>
+</head>
+<body>
+<div class="page">
+  <main class="card">
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L19 7"/></svg></div>
+    <h1>Thank You for Your Purchase!</h1>
+    <p class="muted">Your payment was successful. Your download has been sent to the email address you entered at checkout.</p>
+
+    <div class="product">
+      <span class="pdf">PDF</span>
+      <div><b>InstaBiz Manager Pro</b><span>Google Sheet · PDF with your copy link</span></div>
+    </div>
+
+    <div class="mail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <div><b>Check your email now</b><span>It usually arrives within a minute.</span></div>
+    </div>
+
+    <ol class="steps">
+      <li>Open the email about your order from Dodo Payments, our payment partner.</li>
+      <li>Download the PDF from the email and open it.</li>
+      <li>Click “Get my copy of the sheet”, then “Make a copy”. A computer is the most comfortable.</li>
+    </ol>
+
+    <ul class="tips">
+      <li>Can't find it? Check your Spam or Promotions folder.</li>
+      <li>Start with the Settings tab and add your business name.</li>
+    </ul>
+
+    <div class="note">No email after 10 minutes, or the link has expired? Email <b id="email"></b> with your payment or order ID and we'll send you the file.</div>
+
+    <a class="btn btn-ghost" href="/">Continue shopping</a>
+  </main>
+</div>
+
+<script>
+document.getElementById("email").textContent = "metangesushant7@gmail.com";
+</script>
+</body>
+</html>
