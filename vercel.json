@@ -1,5 +1,6 @@
 {
   "redirects": [
-    { "source": "/instabiz.html", "destination": "/automated-biz-sheet.html", "permanent": false }
+    { "source": "/instabiz.html", "destination": "/advanced-automated-sheet.html", "permanent": false },
+    { "source": "/automated-biz-sheet.html", "destination": "/advanced-automated-sheet.html", "permanent": false }
   ]
 }
