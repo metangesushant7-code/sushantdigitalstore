@@ -1144,7 +1144,7 @@ function productPage(p) {
       </div>
     </div>
   </div>
-  ${reviewsSection(reviews, "Customer reviews")}
+  ${reviews.length ? reviewsSection(reviews, "Customer reviews") : ""}
   <section><div class="wrap">
     <div class="section-head"><div><span class="eyebrow">You may also like</span><h2 style="margin-top:8px">Related products</h2></div></div>
     <div class="prod-grid">${related.map(card).join("")}</div>
