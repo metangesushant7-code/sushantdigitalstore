@@ -446,8 +446,8 @@ fbq('track', 'PageView');
       <div>
         <h4>Customer info</h4>
         <ul>
-          <li><a href="#privacy">Privacy Policy</a></li><li><a href="#terms">Terms &amp; Conditions</a></li>
-          <li><a href="#refund">Refund Policy</a></li><li><a href="#delivery">Digital Product Delivery Policy</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms &amp; Conditions</a></li>
+          <li><a href="/refund.html">Refund Policy</a></li><li><a href="#delivery">Digital Product Delivery Policy</a></li>
         </ul>
       </div>
       <div>
@@ -1246,6 +1246,7 @@ function route() {
   else if (h === "about") html = aboutPage();
   else if (h === "contact") html = contactPage();
   else if (h === "thank-you") html = thankYouPage();
+  else if (["privacy", "terms", "refund"].includes(h)) { location.replace("/" + h + ".html"); return; }
   else if (POLICIES[h]) html = policyPage(h);
   else { html = homePage(); nav = "home"; }
 
